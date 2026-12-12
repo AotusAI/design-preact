@@ -14,5 +14,17 @@
         }
       ]
     }
-  ]
+  ],
+  "project": {
+    "package.json": "{\n  \"name\": \"fixture\",\n  \"private\": true,\n  \"dependencies\": {\n    \"preact\": \"^10.24.0\"\n  },\n  \"devDependencies\": {\n    \"@preact/preset-vite\": \"^2.9.0\",\n    \"vite\": \"^5.4.0\"\n  }\n}\n",
+    "src/components/Badge.tsx": "export function Badge() {\n  return <span class=\"badge\">New</span>;\n}\n",
+    "src/pages/Home.tsx": "export function Home() {\n  return <h1 class=\"title\">Preact home</h1>;\n}\n",
+    "vite.config.ts": "import preact from \"@preact/preset-vite\";\nexport default { plugins: [preact()] };\n"
+  },
+  "production": {
+    "dist/index.html": "<div id=\"app\"></div>\n"
+  },
+  "rendered": {
+    "index.html": "<div><h1 id=\"title\" data-aotus-src=\"src/pages/Home.tsx:2:10\" class=\"title\">Preact home</h1><span id=\"badge\" data-aotus-src=\"src/components/Badge.tsx:2:10\" class=\"badge\">New</span></div>\n"
+  }
 }
