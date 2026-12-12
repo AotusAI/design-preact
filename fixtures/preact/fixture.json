@@ -1,0 +1,18 @@
+{
+  "adapter": "preact",
+  "pages": [
+    {
+      "html": "rendered/index.html",
+      "clicks": [
+        {
+          "id": "title",
+          "expect": "src/pages/Home.tsx:2"
+        },
+        {
+          "id": "badge",
+          "expect": "src/components/Badge.tsx:2"
+        }
+      ]
+    }
+  ]
+}

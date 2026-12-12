@@ -1,0 +1,125 @@
+{
+  "id": "preact",
+  "name": "Preact",
+  "version": "1.0.0",
+  "tier": 3,
+  "beats": [
+    "react-vite",
+    "html-tailwind"
+  ],
+  "description": "Preact apps on Vite.",
+  "detect": {
+    "files": [
+      "vite.config.{js,ts,mjs}"
+    ],
+    "deps": [
+      "preact",
+      "@preact/preset-vite"
+    ],
+    "excludeFiles": [
+      "next.config.{js,mjs,ts,cjs}",
+      "astro.config.{js,mjs,ts}"
+    ],
+    "weights": {
+      "file": 0.15,
+      "dep": 0.4
+    },
+    "threshold": 0.4
+  },
+  "devServer": {
+    "command": "npm run dev",
+    "url": "http://localhost:5173",
+    "alternatives": [
+      {
+        "when": "pnpm-lock.yaml",
+        "command": "pnpm run dev"
+      },
+      {
+        "when": "yarn.lock",
+        "command": "yarn dev"
+      },
+      {
+        "when": "bun.lock{,b}",
+        "command": "bun run dev"
+      }
+    ]
+  },
+  "mapping": [
+    {
+      "kind": "build-plugin",
+      "plugin": "aotus-source-vite",
+      "attribute": "data-aotus-src"
+    },
+    {
+      "kind": "search"
+    }
+  ],
+  "components": {
+    "globs": [
+      "src/components/**/*.{tsx,jsx}"
+    ],
+    "exclude": [
+      "**/*.test.*"
+    ],
+    "kind": "preact-component"
+  },
+  "styling": [
+    {
+      "glob": "*.module.{css,scss}",
+      "kind": "css-modules"
+    },
+    {
+      "glob": "*.{tsx,jsx}",
+      "kind": "tailwind"
+    }
+  ],
+  "tokenSinks": [
+    {
+      "kind": "css-vars",
+      "path": "src/style.css"
+    }
+  ],
+  "helpers": [
+    {
+      "id": "react-vite",
+      "description": "Vite plugin (dev server only) running the aotus-source Babel transform on .jsx/.tsx files.",
+      "files": [
+        "aotus-source-vite.mjs",
+        "aotus-source-babel.cjs"
+      ],
+      "install": "vite-plugin",
+      "devGuard": "Vite apply: \"serve\" (never in vite build)"
+    }
+  ],
+  "stripCheck": {
+    "build": [
+      "npm run build"
+    ],
+    "outputGlobs": [
+      "dist/**/*.{js,html}"
+    ]
+  },
+  "promote": {
+    "routeFile": "src/pages/{name}.tsx",
+    "indexFile": "src/pages/Home.tsx",
+    "componentFile": "src/components/{name}.tsx",
+    "assetDir": "public/assets/",
+    "assetUrl": "/assets/",
+    "fontDir": "public/fonts/",
+    "fontInstall": "font-face",
+    "fontCss": "src/fonts.css",
+    "motion": "css",
+    "rules": "Write a function component. Add the route where preact-iso or preact-router routes are declared. Reuse components from components.json."
+  },
+  "readOnly": [
+    {
+      "glob": "vendor/**",
+      "message": "Dependencies are never edited; override in your own code."
+    },
+    {
+      "glob": "node_modules/**",
+      "message": "Dependencies are never edited; override in your own code."
+    }
+  ],
+  "editRulesFile": "skills/preact-design/SKILL.md"
+}
